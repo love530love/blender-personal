@@ -12,7 +12,7 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const serverPath = resolve(here, "blender-personal.mjs");
 const root = mkdtempSync(join(tmpdir(), "blender-personal-mcp-v06-"));
 const output = join(root, "delivery-v01.blend");
-const client = new Client({ name: "blender-personal-regression", version: "0.7.0" });
+const client = new Client({ name: "blender-personal-regression", version: "0.7.1" });
 const transport = new StdioClientTransport({ command: process.execPath, args: [serverPath], env: { ...process.env } });
 
 function payload(result) {
@@ -40,7 +40,7 @@ try {
   const statusResult = await client.callTool({ name: "blender_status", arguments: {} });
   const status = payload(statusResult);
   if (!status.background.available) process.stderr.write(`${JSON.stringify(status.background)}\n`);
-  assert.equal(status.plugin.version, "0.7.0");
+  assert.equal(status.plugin.version, "0.7.1");
   assert.equal(status.statusCallRequired, false);
   assert.equal(status.background.available, true);
   assert.equal(status.live.optional, true);

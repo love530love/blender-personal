@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.7.1
+
+Packaging fix. No modeling, tool, or receipt behavior changed.
+
+### Fixed
+
+- The root `.gitignore` pattern `dist/` matched `node_modules/**/dist/`, so 1901
+  vendored files were never committed — including `@modelcontextprotocol/sdk`
+  itself. `git archive` and the GitHub Release ZIP therefore produced a plugin
+  copy that could not start its MCP server, and installing `v0.7.0` left a
+  `node_modules/@modelcontextprotocol/sdk/` directory with no `dist/` inside.
+  Build-output ignores are now root-anchored (`/build/`, `/dist/`), so they apply
+  to this repository's own artifacts only.
+- Verified against the committed tree rather than the working directory: the
+  server is now started from a clean `git archive` extraction, which is what a
+  plugin install actually receives.
+
 ## 0.7.0
 
 Public Qoder plugin port of the private `blender-personal` Codex plugin 0.6.4.

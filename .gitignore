@@ -1,10 +1,10 @@
-# Python build and test artifacts
+# Python build and test artifacts (root-anchored: vendored packages ship dist/)
 __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
-build/
-dist/
+/build/
+/dist/
 
 # Node local state (dependencies are vendored on purpose, see README)
 node_modules/.cache/

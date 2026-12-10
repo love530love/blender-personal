@@ -162,14 +162,23 @@ clean checkout must be runnable without an extra `npm install` step. The only
 production dependency is `@modelcontextprotocol/sdk`; `package-lock.json` pins
 the tree, and `npm ci` reproduces it.
 
+Because the vendored tree is the deliverable, build-output ignores in
+`.gitignore` are root-anchored (`/build/`, `/dist/`). An unanchored `dist/`
+pattern silently drops every `node_modules/*/dist/` from the commit while the
+working directory keeps looking functional, so an installed copy fails to start
+the server. `git ls-files node_modules | wc -l` must equal the file count on
+disk.
+
 ## Verification status
 
-Ported from a private Codex plugin at version 0.6.4. On the 0.7.0 port, running
+Ported from a private Codex plugin at version 0.6.4. On the 0.7.1 port, running
 from this repository on Windows with Blender 5.2.0 LTS:
 
 - `blender_status` discovered Blender through a Start Menu shortcut with no
-  `BLENDER_EXECUTABLE` set, and reported `plugin.version` `0.7.0`.
-- `tools/list` returned all 19 tools through the vendored dependency tree.
+  `BLENDER_EXECUTABLE` set, and reported the matching `plugin.version`.
+- `tools/list` returned all 19 tools through the vendored dependency tree, both
+  from the working tree and from a clean `git archive` extraction of the tagged
+  commit.
 - One `blender_execute_transaction` returned `FULLY_DELIVERED` with a
   `reopenRevision`, an enforced mutation audit, and a hash-chained ledger record.
   A deliberately under-declared first attempt was rejected as
@@ -181,6 +190,10 @@ from this repository on Windows with Blender 5.2.0 LTS:
 The Blender 5.x packed-image path, localized shader-node lookup,
 `GLTF_SEPARATE` bundle rollback, the live UI bridge, and the full E2E harness
 suite were carried over unchanged and are **not** re-verified in this repository.
+
+`v0.7.0` is superseded by `v0.7.1`: its release ZIP and installed plugin cache
+are missing the vendored `dist/` directories and cannot start the MCP server.
+Do not install it.
 
 ## Provenance and notes
 

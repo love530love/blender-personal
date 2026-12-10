@@ -42,7 +42,7 @@ def digest(path: Path) -> str:
 
 def test_real_blender_cli_flow(tmp_path: Path):
     status = run("system", "status")
-    assert status["background"]["available"] and status["plugin"]["version"] == "0.7.0"
+    assert status["background"]["available"] and status["plugin"]["version"] == "0.7.1"
 
     blend = tmp_path / "cli-model-v01.blend"
     create_args = {
