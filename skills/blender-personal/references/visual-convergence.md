@@ -1,0 +1,14 @@
+# Visual convergence protocol
+
+Use this protocol when a model passes data checks but silhouette, seam, socket, eyelid, fold, ribbon, contact, or anatomical shape is still uncertain.
+
+1. Run `blender_topology_probe` on the exact mesh and, when possible, the relevant vertex group. Record connected components, boundary components, valence, bounds, and topology digest before editing. For containment, collision, or nearest-surface fitting, also run `blender_spatial_probe` with `sample_mode: HYBRID`; use its WORLD-space vertex/face evidence, parity reliability, and regional constraints instead of mixing local BVHs with world samples. Only `spatialConclusion: PASS` proves containment. An open or non-manifold container with `outside: 0` is `INDETERMINATE`; use a closed proxy, visual review, or set `require_closed_container: true` when containment is a blocking gate.
+2. Run `blender_contract_preflight` for the proposed objects, typed Datablocks, files, exports, and renders to modify, create, rename, replace, or delete. Protect the production host, Shape Keys, vertex groups, materials, rig, and known-good helper objects in the target contract.
+3. Make one bounded structural change in a new versioned `.blend`. Do not mix material polish with topology repair in the same diagnostic iteration.
+4. Run a BEAUTY `blender_render_sweep` with at least 8 azimuth views for form work and multiple elevation bands when cavities or overlaps matter. Use `isolation_mode: EVALUATED_SNAPSHOT` when a requested diagnostic object is hidden or its modifier-evaluated surface is the evidence target. Add a NORMAL sweep for shading/normal ambiguity and a WEIGHT sweep with `vertex_group` for skinning or deformation influence. Retain each v2 recipe fingerprint and camera matrix. Compare candidates only when `blender_compare_previews` confirms matching manifest recipes and view contracts.
+5. Inspect every required PNG. Check silhouette, holes, depth order, seam continuity, contact, shading normals, and unintended intersections at each angle.
+6. Use `blender_compare_previews` only when cameras and render conditions match. Treat its heatmap and metrics as localization evidence, not proof of anatomical or artistic equivalence.
+7. Keep status separate: `PASS_DATA` means contract, validation, save, and reopen passed; `PENDING_REVIEW` means evidence is not fully inspected; `HOLD` means reviewed evidence has a known defect; `PASS` requires both data and visual acceptance.
+8. If a change improves some views and regresses others, retain both versions and compare them from the same sweep. Do not overwrite the stronger candidate.
+
+For eye sockets and eyelids, explicitly inspect front, three-quarter, strict side, rear three-quarter, top, and bottom. A strict-side seal does not prove a watertight or anatomically continuous socket; use boundary counts and depth ordering together.

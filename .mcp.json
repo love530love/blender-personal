@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "blender-personal": {
+      "command": "${QODER_NODE_RUNTIME}",
+      "args": ["${QODER_PLUGIN_ROOT}/scripts/blender-personal.mjs"],
+      "timeout": 1800000
+    }
+  }
+}

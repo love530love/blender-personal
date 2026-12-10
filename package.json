@@ -1,0 +1,9 @@
+{
+  "name": "blender-personal",
+  "version": "0.7.0",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  }
+}

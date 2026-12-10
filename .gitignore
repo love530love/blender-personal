@@ -1,0 +1,23 @@
+# Python build and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Node local state (dependencies are vendored on purpose, see README)
+node_modules/.cache/
+npm-debug.log*
+
+# Blender runtime noise
+NVIDIA Corporation/
+*.blend1
+*.blend2
+.blender-personal-ledger.jsonl
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

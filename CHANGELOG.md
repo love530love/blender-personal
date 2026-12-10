@@ -1,0 +1,149 @@
+# Changelog
+
+## 0.7.0
+
+Public Qoder plugin port of the private `blender-personal` Codex plugin 0.6.4.
+Modeling behavior, tool names, request defaults, and receipt semantics are
+unchanged.
+
+### Changed
+
+- Plugin manifest moved from `.codex-plugin/plugin.json` to
+  `.qoder-plugin/plugin.json`, including `displayName`, `descriptionZh`,
+  `license`, keywords, and the `skills` / `mcpServers` component paths.
+- `.mcp.json` now resolves through `${QODER_NODE_RUNTIME}` and
+  `${QODER_PLUGIN_ROOT}` instead of a fixed machine path and a Codex-bundled
+  Node.js. `BLENDER_EXECUTABLE` is no longer pinned in the server config; runtime
+  discovery (environment override, Program Files, Start Menu shortcuts, `PATH`)
+  decides, so a stale absolute Blender path cannot block startup.
+- Removed the `cwd` override from the MCP launch so relative `input_file` and
+  `output_file` values resolve against the caller's working directory rather than
+  the plugin directory. Prefer absolute paths.
+- Vendored `node_modules/` into the repository so an installed plugin copy starts
+  without an `npm install` step; `package.json` is no longer `private`.
+- Version raised to 0.7.0 across the MCP server, the CLI harness, and the tests
+  that assert it.
+
+### Added
+
+- `README.md`, `LICENSE` (MIT), `CHANGELOG.md`, `.gitignore`.
+- `blender-personal-recovery` instructions now locate the installed plugin copy
+  through the Qoder plugin cache instead of a hard-coded checkout path, and no
+  longer assume a Codex-specific Node.js runtime.
+
+### Removed
+
+- `.codex-plugin/plugin.json`, `skills/blender-personal/agents/openai.yaml`, and
+  the machine-local `NVIDIA Corporation/` log directory that had accumulated next
+  to the plugin.
+- The three `RELEASE-NOTES-0.6.*.md` files, folded into this changelog.
+
+## 0.6.4
+
+Driven by failure modes observed in real digital-human reconstruction work; adds
+a safe hidden-geometry diagnostic path.
+
+### Reliability
+
+- The stdio MCP client derives its request timeout from each tool's
+  `timeout_seconds` and adds transport grace, so long Blender jobs no longer
+  fail at the SDK's former 60-second default.
+- CLI Anything keeps its outer subprocess alive beyond both the Blender worker
+  and MCP transport deadlines and identifies the failing timeout layer in
+  structured errors.
+- Creative Adapter Bridge status reports protocol compatibility, sanitized live
+  instance inventory, and explicit upgrade remediation. Every live tool can
+  target an `instance_id` or an explicit local session record.
+
+### Visual evidence
+
+- Live viewport capture forces a redraw, waits for the GPU/UI to settle, analyzes
+  the PNG, and retries suspected black frames. Persistent failures return
+  `HOLD_BLACK_FRAME`, never usable visual evidence.
+- Orbit sweeps support `EVALUATED_SNAPSHOT` isolation. Hidden or
+  modifier-evaluated objects are copied only inside the disposable background
+  worker, rendered with source provenance, and never written back to the
+  production `.blend`.
+
+### Spatial safety
+
+- Spatial probe receipts return per-object `containmentConclusion` plus top-level
+  `spatialConclusion` and `authoritativePass`.
+- `outside: 0` on an open or non-manifold container is explicitly
+  `INDETERMINATE`, not PASS. Closed-container violations remain FAIL and
+  closed-container clean samples remain PASS.
+
+### Compatibility
+
+- Tool names and existing request defaults remain compatible with 0.6.3.
+- The bundled Creative Adapter Bridge remains localhost-only and
+  token-authenticated; protocol 2 adds safe multi-instance ownership and
+  selection.
+
+## 0.6.3
+
+### Runtime recovery
+
+- Restores Blender discovery for portable or relocated Windows installations by
+  resolving valid Blender Start Menu shortcuts after standard installation
+  scanning.
+- Treats a stale `BLENDER_EXECUTABLE` override as a diagnostic warning and
+  continues through safe fallback discovery instead of blocking a valid
+  installation.
+- Expands `blender_status` failure receipts with the searched locations and an
+  actionable remediation message.
+
+### Test portability
+
+- Worker regression suites accept `BLENDER_EXECUTABLE`, so tests no longer
+  require one hard-coded Program Files layout.
+
+### Compatibility
+
+- Preserves the v0.6.2 MCP surface, transactional behavior, validation contracts,
+  recovery ledgers, and Blender 5.2 compatibility behavior.
+
+## 0.6.2
+
+Maintenance release driven by failures observed in production modeling tasks on
+Blender 5.2.
+
+### Fixed
+
+- Hash packed image bytes through Blender 5.x `ImagePackedFile.packed_file`
+  wrappers instead of falsely reporting valid packed textures as `UNREADABLE`.
+- Resolve Background and Principled BSDF nodes by stable RNA type instead of
+  localized display names, fixing orbit-sweep failures in localized scenes.
+- Isolate explicitly requested sweep objects so unrelated visible geometry
+  cannot contaminate framing or diagnostics.
+- Let isolated `blender_render_preview` retain unchanged pre-existing scene
+  defects as evidenced warnings instead of blocking visual diagnosis. Saved
+  production transactions remain strict.
+- Adapt the exact removed render-engine assignment `BLENDER_EEVEE_NEXT` to
+  `BLENDER_EEVEE` when the installed Blender RNA proves that mapping. Receipts
+  list the compatibility adjustment.
+- Reject malformed structured operations, script-in-transaction calls, string
+  `preserveObjects`, and invalid plan or contract shapes before Blender starts.
+- Return actionable sweep target diagnostics with missing, hidden, and available
+  object names.
+
+### Added
+
+- Canonical `translate` structured operation with explicit `LOCAL` or `WORLD`
+  delta semantics.
+- `set_transform.space`; WORLD mode supports absolute location and refuses
+  ambiguous world rotation or scale.
+- Exact `vertexCount`, `edgeCount`, `polygonCount`, `shapeKeyCount`,
+  `vertexGroupCount`, `materialCount`, and `boneCount` validation gates.
+- Focused v0.6.2 Worker regression for packed images, localized nodes,
+  render-engine compatibility, exact counts, and preview baseline handling.
+- MCP regressions proving malformed requests fail at `request-validation`
+  without creating a delivery.
+
+### Intentionally unchanged
+
+- Target-contract mismatches, stale semantic or file revisions, displacement
+  caps, unresolved topology, and visual `HOLD` states remain blocking safety
+  evidence rather than auto-corrected plugin errors.
+- `session_missing`, `connection_timeout`, and other Live Bridge states do not
+  reduce background transaction capability.

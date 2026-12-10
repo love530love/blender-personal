@@ -1,0 +1,22 @@
+{
+  "name": "blender-personal",
+  "displayName": "Blender Personal",
+  "version": "0.7.0",
+  "description": "Natural-language Blender modeling through isolated, versioned, reversible transactions, with MCP tools, a live UI bridge, and a JSON CLI.",
+  "descriptionZh": "用自然语言驱动本地 Blender：隔离进程、版本化、可回滚的事务化建模、验真、渲染取证与实时会话控制。",
+  "author": {
+    "name": "love530love"
+  },
+  "license": "MIT",
+  "keywords": [
+    "qoder-plugin",
+    "blender",
+    "mcp",
+    "3d-modeling",
+    "procedural",
+    "rigging",
+    "rendering"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
