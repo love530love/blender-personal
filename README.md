@@ -160,7 +160,9 @@ and `--dry-run` schema checks.
 `node_modules/` is committed on purpose. A plugin install is a file copy, so a
 clean checkout must be runnable without an extra `npm install` step. The only
 production dependency is `@modelcontextprotocol/sdk`; `package-lock.json` pins
-the tree, and `npm ci` reproduces it.
+the tree, and `npm ci` reproduces it. Every `resolved` URL in the lockfiles
+points at `registry.npmjs.org`, so building from source fetches from npm itself
+rather than a regional mirror.
 
 Because the vendored tree is the deliverable, build-output ignores in
 `.gitignore` are root-anchored (`/build/`, `/dist/`). An unanchored `dist/`
@@ -186,6 +188,11 @@ from this repository on Windows with Blender 5.2.0 LTS:
 - `blender_render_preview` rendered the saved file and the image was inspected.
 - `pytest agent-harness/cli_anything/blender_personal/tests/test_core.py` passed
   7 of 7.
+
+0.7.2 changes only the registry host recorded in the lockfiles and the version
+strings. `node scripts/test_mcp_surface.mjs` (19 tools, Blender 5.2.0 LTS
+discovered, plugin-version assertion passing) and `test_core.py` (7 passed) were
+re-run at 0.7.2; the transaction, render, and ledger paths were not.
 
 The Blender 5.x packed-image path, localized shader-node lookup,
 `GLTF_SEPARATE` bundle rollback, the live UI bridge, and the full E2E harness

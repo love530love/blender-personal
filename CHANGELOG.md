@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.7.2
+
+Supply-chain hygiene. No modeling, tool, or receipt behavior changed.
+
+### Changed
+
+- Every `resolved` URL in `package-lock.json` and `node_modules/.package-lock.json`
+  pointed at `registry.npmmirror.com`, a regional mirror carried over from the
+  machine the Codex plugin was built on. They now name `registry.npmjs.org`, so a
+  source build with `npm ci` fetches tarballs from npm itself. The 93 `integrity`
+  hashes are content digests and were left untouched.
+- Version strings bumped across the manifest, `package.json`, both lockfiles, the
+  MCP server, the surface test, and the CLI harness.
+
+### Verified
+
+- `node scripts/test_mcp_surface.mjs` → `ok: true`, 19 tools, `background: "Blender
+  5.2.0 LTS"`, and the `status.plugin.version == "0.7.2"` assertion passing.
+- `pytest agent-harness/cli_anything/blender_personal/tests/test_core.py` → 7 passed.
+- The vendored tree is unchanged, so the 0.7.1 `git ls-files node_modules | wc -l`
+  check still holds and no `dist/` directory went missing again.
+
 ## 0.7.1
 
 Packaging fix. No modeling, tool, or receipt behavior changed.

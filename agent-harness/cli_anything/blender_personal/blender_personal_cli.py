@@ -372,7 +372,7 @@ def session_redo(ctx: Context):
 @click.pass_obj
 def repl(ctx: Context):
     """Run the shared CLI-Anything persistent command loop."""
-    skin = ReplSkin("blender-personal", version="0.7.1")
+    skin = ReplSkin("blender-personal", version="0.7.2")
     skin.print_banner()
     prompt_session = skin.create_prompt_session()
     while True:

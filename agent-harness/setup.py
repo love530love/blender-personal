@@ -3,7 +3,7 @@ from setuptools import find_namespace_packages, setup
 
 setup(
     name="cli-anything-blender-personal",
-    version="0.7.1",
+    version="0.7.2",
     description="Stateful CLI companion for the Blender Personal MCP plugin",
     packages=find_namespace_packages(include=["cli_anything.*"]),
     python_requires=">=3.11",
