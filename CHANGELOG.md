@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.8.0
+
+An art-direction reference corpus, imported behind one router skill. No tool,
+transaction, validation, render, or ledger behavior changed.
+
+### Added
+
+- `skills/blender-master` — a single routing Skill over 95 discipline playbooks
+  from [arjun988/blender-skills](https://github.com/arjun988/blender-skills)
+  (MIT, pinned at `7b6c2b12b00c9774d4e504f785db32ce9761f250`). 270 documents
+  land under `disciplines/`: 95 guides, 166 per-pack references, and the 9
+  shared playbooks the guides link to through `../references/`.
+- `skills/blender-master/INDEX.md`, generated from upstream frontmatter, and
+  `skills/blender-master/UPSTREAM.md` with provenance, tree digest, the five
+  deviations, and the re-sync procedure.
+
+### Why documents and not skills
+
+The upstream packs carry 43,316 bytes of `description` text between them.
+Registering 95 skills would inject that into every prompt of every conversation,
+permanently, to advertise disciplines this project will rarely use. As documents
+behind a router, a guide costs context only when the current task needs it.
+
+### Verified
+
+- `node scripts/test_mcp_surface.mjs` → `ok: true`, 19 tools,
+  `background: "Blender 5.2.0 LTS"`, and the `status.plugin.version == "0.8.0"`
+  assertion passing.
+- `pytest agent-harness/cli_anything/blender_personal/tests/test_core.py` → 7 passed.
+- Link check over the imported tree → `checked=146 dangling=0`, exit code read
+  without a pipe. The checker was run against a planted pair of bogus links first
+  and reported them, which is what makes the clean second run mean anything. It
+  also surfaced 2 links that upstream ships broken; those were repaired and are
+  recorded as deviations rather than silently fixed.
+- Byte fidelity: `disciplines/sculpting/guide.md` is identical to the upstream
+  `SKILL.md` after the one documented substitution, confirmed by `diff`.
+- `git ls-files node_modules | wc -l` still equals the count on disk (3507), so
+  the vendored tree continues to ship.
+
+### Deliberately not adopted
+
+- The upstream `.mcp.json` (`uvx --python 3.11 blender-mcp`) and
+  `docs/BLENDER_MCP_SETUP.md` (`powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`
+  plus a persistent PATH edit). That is remote fetch-and-execute combined with an
+  install-by-name package lookup, and the tool surface it starts already exists
+  in this plugin. Neither was run. `skills/blender-master/SKILL.md` maps the
+  upstream tool names onto the ones we ship instead.
+- The repository's `site/`, `.claude-plugin/`, and `.cursor/skills/` copies. The
+  last is byte-identical to `.claude/skills/` (`diff -rq` empty, 270 files each).
+
 ## 0.7.2
 
 Supply-chain hygiene. No modeling, tool, or receipt behavior changed.
