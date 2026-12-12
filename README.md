@@ -47,7 +47,7 @@ is correct. Blender Personal inverts that default:
 | `scripts/invoke-tool.mjs` | dependency-resolved stdio caller used when MCP tools are not exposed |
 | `blender-addon/creative_adapter_bridge.py` | Blender add-on: localhost-only, token-authenticated live control |
 | `agent-harness/` | `cli-anything-blender-personal` Python CLI over the same MCP server |
-| `skills/` | the four Skills Qoder loads |
+| `skills/` | the five Skills Qoder loads |
 | `node_modules/` | vendored runtime dependency, see [Dependencies](#dependencies) |
 
 ## Requirements
@@ -154,6 +154,14 @@ and `--dry-run` schema checks.
   bundled stdio caller when the MCP tools are not exposed in a session.
 - `blender-visual-convergence` — sweep, probe, and compare loop for shape quality.
 - `cli-anything-blender-personal` — CLI companion routing.
+- `blender-master` — one router over 95 imported art-direction discipline
+  playbooks from `arjun988/blender-skills` (MIT, pinned commit). The packs ship
+  as documents under `skills/blender-master/disciplines/` rather than as skills:
+  their combined `description` text is 43,316 bytes, and registering them would
+  add that to every prompt of every conversation permanently. Read
+  `skills/blender-master/UPSTREAM.md` for provenance and the five recorded
+  deviations, and `skills/blender-master/SKILL.md` for the tool mapping that
+  keeps the upstream `ahujasid/blender-mcp` names from being installed or run.
 
 ## Dependencies
 
