@@ -8,14 +8,36 @@
 | License | MIT, `(c) 2026 blender-skills contributors`. Full text kept at [disciplines/LICENSE.blender-skills](disciplines/LICENSE.blender-skills). |
 | Repo state at import | 7,030 stars, 576 KB, TypeScript, 8 open issues, created 2026-07-05, last push 2026-12-10, **zero GitHub releases** |
 | Local clone | `D:\ShortDramas\vendor\blender-skills` |
-| Imported tree digest | `db2e1344fd2657e65ae8cd543f8e5cc5bc7c3cd1522bd2f3ccca2cc7629dd7f4` |
+| Imported tree digest | see the two conventions below; they are not interchangeable |
 
-The digest covers the 271 files under `disciplines/`. Reproduce it with:
+`.gitattributes` sets `* text=auto eol=lf`, so 268 of the 271 imported files
+change bytes between the working tree and the commit. Report both, never one:
+
+| Convention | Digest over `disciplines/` | Meaning |
+|---|---|---|
+| On-disk, upstream CRLF | `e927cf80e3f099efc9113b2a437674cdebac45fad3e151ce6a24a601967703a1` | what a fresh clone of upstream looks like before git normalizes it |
+| Release artifact, normalized LF | `75d8f23509036d68e3222dcacec97ded64da25681a02e8ca38459ac2a6a47ab3` | what `git archive HEAD` and the ZIP contain |
+
+Reproduce either one with:
 
 ```bash
-cd skills/blender-master/disciplines
-find . -type f | sort | while read f; do echo "$(sha256sum "$f" | cut -c1-16)  ${f#./}"; done | sha256sum
+python - <<'PY'
+import os, hashlib
+root = "skills/blender-master/disciplines"          # or the disciplines dir under `git archive` output
+lines = []
+for dp, _, fn in os.walk(root):
+    for f in fn:
+        p = os.path.join(dp, f)
+        rel = os.path.relpath(p, root).replace("\\", "/")
+        lines.append(hashlib.sha256(open(p, "rb").read()).hexdigest()[:16] + "  " + rel)
+print(hashlib.sha256("\n".join(sorted(lines)).encode()).hexdigest(), len(lines))
+PY
 ```
+
+The three files that survive normalization unchanged are the three this round
+rewrote in place, which is measured rather than assumed:
+`disciplines/references/reference-image-match.md`,
+`disciplines/procedural-modeling/guide.md`, and `disciplines/sculpting/guide.md`.
 
 ## Why this shape
 
