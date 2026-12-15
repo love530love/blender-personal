@@ -159,9 +159,12 @@ and `--dry-run` schema checks.
   as documents under `skills/blender-master/disciplines/` rather than as skills:
   their combined `description` text is 43,316 bytes, and registering them would
   add that to every prompt of every conversation permanently. Read
-  `skills/blender-master/UPSTREAM.md` for provenance and the five recorded
+  `skills/blender-master/UPSTREAM.md` for provenance and the six recorded
   deviations, and `skills/blender-master/SKILL.md` for the tool mapping that
   keeps the upstream `ahujasid/blender-mcp` names from being installed or run.
+  One pack, `meshy-3d`, is retained but gated: it is the only document in the
+  corpus containing a working client for a paid external API, so the router stops
+  at asking you rather than following the guide.
 
 ## Dependencies
 

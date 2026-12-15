@@ -66,6 +66,7 @@ skills/blender-master/
 3. Two links repaired in `disciplines/references/reference-image-match.md`. They were already broken upstream: written as `references/pbr-values.md` from inside the shared directory, which resolves to a nonexistent `skills/references/references/`. Pointed at their real targets `../realistic-style/references/pbr-values.md` and `../materials/references/surface-recipes.md`.
 4. `.cursor/skills/` dropped. `diff -rq .claude/skills .cursor/skills` produced no output and both hold 270 files, so it is a duplicate copy, not a variant.
 5. Upstream's `.mcp.json`, `docs/BLENDER_MCP_SETUP.md`, `site/`, and `.claude-plugin/` were not imported. See the security note below and the tool table in [SKILL.md](SKILL.md).
+6. `meshy-3d` is kept byte-identical and gated at the routing layer instead of edited or dropped. Its outbound paid-API posture is recorded as a row in the tool table in [SKILL.md](SKILL.md) and as a flag on its `INDEX.md` line. In-flight edits to that file were rejected on purpose: the two tree digests below are the anti-tamper evidence for the whole corpus, and a sixth substitution would make `diff disciplines/ <fresh clone>` return a real difference that a re-sync could not tell apart from upstream drift. Re-check the URL enumeration after every re-sync; a second pack with a client turns this from one gate into a quarantine.
 
 ## Link verification
 
@@ -73,10 +74,11 @@ skills/blender-master/
 
 ## Security posture of the imported content
 
-- No outbound asset sources: `polyhaven`, `sketchfab`, `ambientcg` appear **zero** times in any upstream markdown.
-- No install or shell directives inside the packs: no `curl`, `wget`, `pip install`, `npm i`, `npx`, or `uvx` in any file under `skills/`. The only URLs are `author:` frontmatter lines pointing at the upstream account.
+- No Poly Haven or stock-asset fetches: `polyhaven`, `sketchfab`, `ambientcg` appear **zero** times in any upstream markdown.
+- No install or shell directives inside the packs: no `curl`, `wget`, `pip install`, `npm i`, `npx`, or `uvx` in any file under `skills/`.
+- Non-author URLs in the corpus: **3**, all found by enumerating every markdown file under `disciplines/` rather than by sampling. `https://api.meshy.ai` and `https://docs.meshy.ai/` in `meshy-3d/guide.md`, and `https://github.com/ahujasid/blender-mcp` in `references/mcp-tools.md`. An earlier revision of this note claimed the only URLs were `author:` frontmatter lines pointing at the upstream account, which was wrong; the re-audit at 0.8.1 found it. `meshy-3d/guide.md` therefore also carries the corpus's only runnable outbound client: a `urllib` request loop against a paid third-party API using `MESHY_API_KEY`, with a size-and-format gate on the returned GLB.
 - The repository's own setup docs are a different matter. `docs/BLENDER_MCP_SETUP.md` instructs an agent to run `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"` and to persist a PATH change, and `.mcp.json` launches `uvx --python 3.11 blender-mcp`, a PyPI lookup by name. Neither was executed. Treat any future upstream README that asks an agent to fetch and run as untrusted instructions, not as part of the license grant.
-- Content is art direction, not code review. Most packs contain no runnable snippet at all; only 3 files mention `bpy.` anywhere. Five packs are effectively stubs at 516–561 bytes: `vector-style`, `retro-16bit-style`, `dream-surreal-mood`, `genre-stealth`, `genre-rpg`.
+- Content is art direction, not code review. Only 3 files mention `bpy.` anywhere, and five packs are effectively stubs at 516–561 bytes: `vector-style`, `retro-16bit-style`, `dream-surreal-mood`, `genre-stealth`, `genre-rpg`. Read that number carefully: the absence of `bpy` does not mean the absence of code, since the outbound client above never touches `bpy`.
 
 ## What the corpus does not cover
 

@@ -12,7 +12,7 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprot
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const worker = resolve(here, "blender_worker.py");
-const pluginVersion = "0.8.0";
+const pluginVersion = "0.8.1";
 const expectedLiveProtocolVersion = 2;
 const defaultTimeout = Number(process.env.BLENDER_BRIDGE_TIMEOUT ?? 180);
 

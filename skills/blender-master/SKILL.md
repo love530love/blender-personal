@@ -5,7 +5,7 @@ description: "Route a Blender task to one of 95 imported discipline playbooks (s
 
 # Blender Master
 
-Ninety-five discipline playbooks, imported from `arjun988/blender-skills` at a pinned commit. They are reference material, not executable automation: the packs contain checklists, decision tables, budgets and failure modes, and almost no runnable code. This plugin's own tools remain the only execution and verification surface.
+Ninety-five discipline playbooks, imported from `arjun988/blender-skills` at a pinned commit. They are reference material, not executable automation: the packs contain checklists, decision tables, budgets and failure modes. Three files in the corpus carry code references, and one of them is an outbound paid service — see the mapping table before reading it. This plugin's own tools remain the only execution and verification surface.
 
 ## Route first, read second
 
@@ -22,7 +22,10 @@ The upstream guides name tools from `ahujasid/blender-mcp`. Translate them; neve
 | `execute_blender_code` | `blender_execute_transaction` for primitives, transforms, modifiers, materials, cameras, lights, import, export. `blender_execute_python` only when structured operations cannot express it. `blender_live_execute_python` solely for a user-requested live session. |
 | `get_viewport_screenshot` | `blender_render_preview` for a repeatable frame from a saved file. `blender_live_capture_viewport` only when the user's open viewport framing is the subject. |
 | `get_scene_info` | `blender_inspect_file`, plus `blender_inspect_schema` and `blender_search_rna` when a property path or enum set is unknown. |
-| `search_polyhaven_assets`, `download_polyhaven_assets` | Nothing. These belong to that server and appear zero times in the imported corpus. If a task seems to need external assets, stop and ask; no outbound fetch exists here. |
+| `search_polyhaven_assets`, `download_polyhaven_assets` | Nothing. Those two names, and `polyhaven`, `sketchfab` and `ambientcg`, appear zero times in the corpus. |
+| `meshy-3d` / `https://api.meshy.ai` | Nothing runs. This is the one pack in the corpus that ships a working HTTP client plus `MESHY_API_KEY`, and every call spends a third party's API credits. Outbound network and paid services are the user's call, never a step you take because a guide suggested it: report that the guide wants a cloud generation call and stop. For asset creation from a prompt or reference, the local path is `blender_contract_preflight`, then structured operations or `blender_execute_python` in a transaction. |
+
+Read `disciplines/meshy-3d/guide.md` for its review checklist if a Meshy job already exists on the user's authority; its task IDs, sizes and format gates apply to any GLB that enters the scene, including an imported one. Do not read it to decide whether to make the call.
 
 ## How to apply a guide
 

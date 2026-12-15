@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.8.1
+
+Router integrity fix for the imported discipline corpus. No tool, transaction,
+validation, render, ledger, or Blender-worker behavior changed, and no file
+under `disciplines/` was touched.
+
+### Fixed
+
+- `skills/blender-master/SKILL.md` claimed "no outbound fetch exists here" and
+  `UPSTREAM.md` claimed the corpus's only URLs were `author:` frontmatter lines
+  pointing at the upstream account. Both were wrong. Enumerating every markdown
+  file under `disciplines/` finds **3 non-author URLs**: `https://api.meshy.ai`
+  and `https://docs.meshy.ai/` in `meshy-3d/guide.md`, and
+  `https://github.com/ahujasid/blender-mcp` in `references/mcp-tools.md`. The
+  first is not a citation — `meshy-3d` ships a runnable client that posts to a
+  paid third-party API using `MESHY_API_KEY`.
+- The `bpy.` count that made the corpus look code-free was misleading: the pack
+  with the outbound client is also one of the three files mentioning `bpy.`, and
+  its client never uses `bpy`. `SKILL.md` now states the counts it actually
+  measured instead of "almost no runnable code".
+
+### Changed
+
+- `meshy-3d` is gated at the routing layer: a row in the tool-mapping table
+  sends any Meshy request to a stop-and-ask, and its `INDEX.md` line carries a
+  `⚠ GATED` prefix. The guide itself stays byte-identical to upstream so the two
+  recorded tree digests remain usable as anti-tamper evidence; deviation 6 in
+  `UPSTREAM.md` explains why an in-flight edit was rejected, and notes that a
+  re-sync regenerates `INDEX.md` from frontmatter and drops the flag.
+  Outbound calls and paid APIs stay the user's decision.
+- `INDEX.md` preamble now records that one row is hand-edited.
+
+### Verified
+
+- Diffed the shipped corpus against the loose `blender-suite` copy found under
+  the user's agent skills directory: 93 of 95 guides byte-identical after CRLF
+  normalization, and the only 2 differences are `procedural-modeling` and
+  `sculpting` — the two files carrying deviation 2's documented link repairs. The
+  plugin's copies are the repaired ones.
+- Non-author URL enumeration over `disciplines/` → 3, listed above; re-runnable
+  and recorded in `UPSTREAM.md`.
+- `git ls-files node_modules | wc -l` equals the on-disk count (3507).
+
 ## 0.8.0
 
 An art-direction reference corpus, imported behind one router skill. No tool,
