@@ -47,7 +47,7 @@ is correct. Blender Personal inverts that default:
 | `scripts/invoke-tool.mjs` | dependency-resolved stdio caller used when MCP tools are not exposed |
 | `blender-addon/creative_adapter_bridge.py` | Blender add-on: localhost-only, token-authenticated live control |
 | `agent-harness/` | `cli-anything-blender-personal` Python CLI over the same MCP server |
-| `skills/` | the five Skills Qoder loads |
+| `skills/` | the six Skills Qoder loads |
 | `node_modules/` | vendored runtime dependency, see [Dependencies](#dependencies) |
 
 ## Requirements
@@ -67,6 +67,12 @@ discovery continues through the safe fallbacks instead of failing.
 No model weights, no accounts, no network. The plugin only starts Blender
 locally. The live bridge binds to `127.0.0.1` with a random 256-bit per-session
 token.
+
+Interoperating with the official Blender Lab MCP server is the one exception, and
+it is opt-in on both sides: that server talks to its own add-on over
+`localhost:9876` with no authentication, and starting it resolves Python
+dependencies from PyPI through `uv`. This plugin never installs or launches it;
+`skills/blender-official-mcp/SKILL.md` explains when to route a question to it.
 
 ## Install as a Qoder plugin
 
@@ -153,6 +159,15 @@ and `--dry-run` schema checks.
 - `blender-personal-recovery` — proves the tool surface and falls back to the
   bundled stdio caller when the MCP tools are not exposed in a session.
 - `blender-visual-convergence` — sweep, probe, and compare loop for shape quality.
+- `blender-official-mcp` — routing and safety gates for the **official Blender Lab
+  MCP server** (`projects.blender.org/lab/blender_mcp`, v1.0.3, GPL-3.0-or-later).
+  Nothing of it is vendored here; the skill detects whether it is installed, pins
+  the release assets by SHA-256, sends documentation lookups to it when it is
+  genuinely better (`search_manual_docs`, `search_api_docs`, linked-library and
+  missing-external-file audits), and keeps every production write on this
+  plugin's transaction engine. It also records why installing it stays the user's
+  decision: the add-on's `localhost:9876` socket has no authentication and its own
+  source calls the guard "not really a sandbox".
 - `cli-anything-blender-personal` — CLI companion routing.
 - `blender-master` — one router over 95 imported art-direction discipline
   playbooks from `arjun988/blender-skills` (MIT, pinned commit). The packs ship

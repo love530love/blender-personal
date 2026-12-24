@@ -13,7 +13,7 @@ from ..utils.preview_bundle import (
 )
 
 
-HARNESS_VERSION = "0.8.1"
+HARNESS_VERSION = "0.9.0"
 SOFTWARE = "blender-personal"
 RECIPES = {
     "quick": {"views": 4, "elevations": [12.0], "mode": "BEAUTY", "resolution": [384, 384]},

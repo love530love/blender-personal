@@ -1,5 +1,87 @@
 # Changelog
 
+## 0.9.0
+
+Integration of the **official Blender Lab MCP server** as a routed, gated external
+backend. No tool, transaction, validation, render, ledger, or Blender-worker
+behavior changed; the MCP surface is still 19 tools.
+
+### Added
+
+- `skills/blender-official-mcp` — provenance, an installation-decision gate, a
+  26-tool-to-19-tool mapping, and routing rules for
+  `https://projects.blender.org/lab/blender_mcp` (org `lab`, created 2026-02-21,
+  38 open issues). Latest release **v1.0.3 "Screenshot Fix", 2026-09-11**.
+- SHA-256 pins for the two v1.0.3 release assets, computed here because the
+  release API exposes no `digest` field and no release body carries a checksum:
+  `blender-1.0.3.mcpb` (5,500,672 B) `d6fe04dd…b97e` and `mcp-1.0.3.zip`
+  (17,975 B) `a7a9da81…0707`.
+
+### Why interoperate instead of vendor
+
+The project is `SPDX:GPL-3.0-or-later` — confirmed three ways (the `LICENSE`
+file, `blender_manifest.toml`, and the `_misc/check_license.py` header
+enforcement). Copying it into this MIT repository would change this repository's
+licensing obligations, so nothing of it was vendored. The integration is a
+router skill plus measured facts.
+
+Net-new over this plugin, and therefore worth routing to: the Blender **user
+manual** as searchable text (`search_manual_docs` — this plugin ships none),
+module-level API prose including `bmesh.ops` and `mathutils`
+(`search_api_docs`, `get_python_api_docs`), missing-external-file audit across
+libraries/fonts/sounds/movie clips/caches/sequences
+(`get_blendfile_summary_missing_files`; `blender_inspect_file` inventories image
+dependencies only, `blender_worker.py:152`), the linked-library tree, path/save
+state/backup info, and live workspace navigation. Everything else duplicates an
+existing tool with weaker guarantees.
+
+### Findings that set the gates
+
+- The add-on's TCP socket has **no authentication**: `DEFAULT_HOST = "localhost"`
+  and `DEFAULT_PORT = 9876` (`mcp_to_blender_server.py:39-40`) but `host` is a
+  free-text preference (`__init__.py:92-98`), no token/secret/peer check appears
+  anywhere in the socket server, and the source flags it itself at
+  `__init__.py:36`. Requests are arbitrary Python.
+- Its guard is self-declared inadequate: `weak_sandbox.py` — *"this isn't really
+  a sandbox… If the LLM (or its user) is motivated these can be worked around"*.
+  `data/prompts.yml` asks the model not to destructively modify things; that is
+  advisory, which is exactly the class of guarantee `enforce_mutation_plan`
+  replaced with an enforced audit.
+- **`main` is behind what ships.** Release assets all say 1.0.3 while repository
+  `main` says `mcp/pyproject.toml` 1.0.2 and `blender_manifest.toml` 1.0.0, so
+  auditing `main` is not auditing an installed release.
+- Port 9876 is also `ahujasid/mcp-for-blender`'s documented `BLENDER_PORT`
+  default, so the official and community servers cannot both listen at once.
+- `.mcpb` declares `server.type: "uv"` with `command: uv run blender-mcp`, so
+  `docutils`, `mcp[cli]>=1.2.0,<2` and `pyyaml` resolve from PyPI at launch. That
+  is an install-time network path even though the packaged server has no runtime
+  one: grepping `blmcp` for `urllib`, `requests`, `httpx`, `http.client`,
+  `analytics`, `telemetry`, `sentry` returns **zero** hits, and the only socket is
+  to `localhost:9876`. Its privacy posture is the cleanest of any Blender MCP
+  assessed on this machine, and the skill says so.
+
+### Verified
+
+- `node scripts/test_mcp_surface.mjs` → `{"ok":true,"tools":19,"background":
+  "Blender 5.2.0 LTS","live":"session_missing","partialLedger":"pass",
+  "schema":"pass","contract":"pass","topology":"pass","compare":"pending-review",
+  "recovery":"hash-verified"}`, including the `status.plugin.version == "0.9.0"`
+  assertion.
+- `pytest agent-harness/cli_anything/blender_personal/tests/test_core.py` → 7 passed.
+- The skill's detection recipe was **run on this machine**, not written from
+  assumption: `blender_execute_python` returned `blender: "5.2.0 LTS"`, roots
+  `%APPDATA%\Blender Foundation\Blender\5.2\extensions` and `...\5.2\scripts`,
+  and `official_mcp_installed: []`. The official server is **not installed here**,
+  and this release did not install it or run its code.
+- Along the way the recipe was corrected by measurement: `print()` output is not
+  returned, the worker reads a `result` variable (`blender_worker.py:2649`), the
+  same convention the official add-on uses for its own responses.
+- First probe attempt against `D:\Programs\Blender\5.2\data\templates\.blend\
+  startup\startup.blend` failed at `opening-input` with `FileNotFoundError` and
+  returned `ROLLED_BACK` with no published output — the rollback path behaving
+  correctly on a bad input, recorded rather than hidden.
+- `git ls-files node_modules | wc -l` equals the on-disk count (3507).
+
 ## 0.8.1
 
 Router integrity fix for the imported discipline corpus. No tool, transaction,

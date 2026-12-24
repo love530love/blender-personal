@@ -1,9 +1,9 @@
 {
   "name": "blender-personal",
   "displayName": "Blender Personal",
-  "version": "0.8.1",
-  "description": "Natural-language Blender modeling through isolated, versioned, reversible transactions, with MCP tools, a live UI bridge, a JSON CLI, and 95 imported art-direction discipline playbooks behind one router skill.",
-  "descriptionZh": "用自然语言驱动本地 Blender：隔离进程、版本化、可回滚的事务化建模、验真、渲染取证与实时会话控制；另附 95 份上游美术方向剧本，由单一路由技能按需引用。",
+  "version": "0.9.0",
+  "description": "Natural-language Blender modeling through isolated, versioned, reversible transactions, with MCP tools, a live UI bridge, a JSON CLI, 95 imported art-direction discipline playbooks behind one router skill, and a routing skill for the official Blender Lab MCP server.",
+  "descriptionZh": "用自然语言驱动本地 Blender：隔离进程、版本化、可回滚的事务化建模、验真、渲染取证与实时会话控制；另附 95 份上游美术方向剧本（单一路由技能按需引用），以及官方 Blender Lab MCP 服务的路由与安全闸门技能。",
   "author": {
     "name": "love530love"
   },
